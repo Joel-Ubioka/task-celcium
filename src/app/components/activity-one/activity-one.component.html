@@ -1,0 +1,50 @@
+<div class="container py-5">
+
+  <h2>Activity 1 — Spot the Professional Email</h2>
+
+  <div class="row mt-4">
+
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm">
+        <h5>Email A</h5>
+
+        <p><strong>Subject:</strong> Report</p>
+        <p>Hey pls send the file ASAP.</p>
+
+        <button class="btn btn-danger" (click)="checkAnswer('A')">
+          Select Email A
+        </button>
+      </div>
+    </div>
+
+     <div class="col-md-6">
+      <div class="card p-4 shadow-sm">
+        <h5>Email B</h5>
+
+        <p><strong>Subject:</strong> Q1 Sales Report Submission</p>
+
+        <p>
+          Good afternoon Sarah,<br><br>
+          Please find attached the requested report.<br><br>
+          Kindly let me know if further clarification is required.<br><br>
+          Best regards,<br>
+          David Johnson
+        </p>
+
+           <button class="btn btn-success" (click)="checkAnswer('B')">
+          Select Email B
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="alert alert-info mt-4" *ngIf="message">
+    {{ message }}
+  </div>
+
+  <button routerLink="/activity-two" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
+
+</div>

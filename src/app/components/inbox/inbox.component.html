@@ -1,0 +1,22 @@
+<div class="container py-5">
+
+  <h2 class="mb-4">Inbox</h2>
+
+  <div class="card mb-3 p-3" *ngFor="let email of emails">
+
+    <div class="d-flex justify-content-between">
+      <div>
+        <h5>{{ email.sender }}</h5>
+        <p>{{ email.subject }}</p>
+      </div>
+
+      <small>{{ email.time }}</small>
+    </div>
+
+  </div>
+
+  <button routerLink="/activity-one" class="btn btn-success mt-4">
+    Continue
+  </button>
+
+</div>

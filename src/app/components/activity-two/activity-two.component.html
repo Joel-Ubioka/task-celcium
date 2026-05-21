@@ -1,0 +1,43 @@
+<div class="container py-5">
+
+  <h2>Activity 2 — Fix the Bad Email</h2>
+
+  <div class="card p-4 shadow-sm mt-4">
+
+    <h5>Bad Email</h5>
+
+    <p><strong>Subject:</strong> urgent</p>
+
+    <p>
+      hi <br>
+      send me d report now
+    </p>
+
+  </div>
+
+   <form [formGroup]="emailForm" class="mt-4">
+
+    <label class="mb-2">Rewrite Professionally</label>
+
+    <textarea
+      rows="8"
+      class="form-control"
+      formControlName="rewrittenEmail">
+    </textarea>
+
+    <button
+      class="btn btn-success mt-4"
+      type="button"
+      (click)="submitEmail()">
+
+      Submit
+
+    </button>
+
+  </form>
+
+    <div class="alert alert-success mt-4" *ngIf="submitted">
+    Submission successful!
+  </div>
+
+</div>
