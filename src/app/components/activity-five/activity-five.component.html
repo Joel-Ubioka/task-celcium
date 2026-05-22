@@ -1,1 +1,32 @@
-<p>activity-five works!</p>
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-header text-white" style="background-color: #B88D2A;">
+      <h4>Activity 5: Email Tone Checker</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Scenario:</strong> Your manager sent you a reminder for an urgent update.</p>
+      <p class="mt-3"><strong>How would you reply?</strong></p>
+
+      <div class="list-group">
+        <label class="list-group-item list-group-item-action">
+          <input type="radio" value="a" [(ngModel)]="selectedOption" name="tone"> 
+          “I’m very busy right now, I’ll do it later.”
+        </label>
+        <label class="list-group-item list-group-item-action">
+          <input type="radio" value="b" [(ngModel)]="selectedOption" name="tone"> 
+          “Thank you for the reminder. I will send the update before the close of business today.”
+        </label>
+      </div>
+
+      <button class="btn btn-primary mt-4" (click)="checkAnswer()" [disabled]="!selectedOption">Submit</button>
+      <button class="btn btn-secondary mt-4 ms-2" (click)="reset()">Try Again</button>
+
+      <div *ngIf="feedback" [class]="isCorrect ? 'alert alert-success mt-4' : 'alert alert-danger mt-4'">
+        {{ feedback }}
+      </div>
+    </div>
+  </div>
+<button routerLink="/activity-six" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
+</div>

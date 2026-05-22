@@ -1,1 +1,50 @@
-<p>activity-four works!</p>
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-header  text-white" style="background-color: #B88D2A;">
+      <h4>Activity 4: CC vs BCC</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Scenario:</strong> You need to send a department update to your Manager and inform the HR Lead without the rest of the team knowing.</p>
+      
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h6>TO (Main Recipient)</h6>
+          <select class="form-select" [(ngModel)]="selectedTo">
+            <option value="">Select...</option>
+            <option value="manager">Manager</option>
+            <option value="hr">HR Lead</option>
+            <option value="team">Team</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <h6>CC (Keep Informed)</h6>
+          <select class="form-select" [(ngModel)]="selectedCc">
+            <option value="">Select...</option>
+            <option value="manager">Manager</option>
+            <option value="hr">HR Lead</option>
+            <option value="team">Team</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <h6>BCC (Hidden)</h6>
+          <select class="form-select" [(ngModel)]="selectedBcc">
+            <option value="">None</option>
+            <option value="manager">Manager</option>
+            <option value="hr">HR Lead</option>
+            <option value="team">Team</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary mt-4" (click)="checkAnswer()">Submit Answer</button>
+      <button class="btn btn-secondary mt-4 ms-2" (click)="reset()">Reset</button>
+
+      <div *ngIf="feedback" [class]="isCorrect ? 'alert alert-success mt-4' : 'alert alert-danger mt-4'">
+        {{ feedback }}
+      </div>
+    </div>
+  </div>
+<button routerLink="/activity-five" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
+</div>

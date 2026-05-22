@@ -1,1 +1,79 @@
-<p>activity-eight works!</p>
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 750px;">
+    <div class="card-header text-white" style="background-color: #B88D2A;">
+      <h4>Activity 8: Final Email Writing</h4>
+    </div>
+    <div class="card-body">
+
+      <p class="mb-4"><strong>Task:</strong> Write a professional follow-up email to the client about the strategy meeting.</p>
+
+      <!-- Email Compose Form -->
+      <div class="email-compose">
+
+        <div class="row mb-3">
+          <div class="col-2 text-end"><strong>From:</strong></div>
+          <div class="col-10">
+            <input type="email" class="form-control" [(ngModel)]="from" 
+                   placeholder="your.name@celcium.com">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-2 text-end"><strong>To:</strong></div>
+          <div class="col-10">
+            <input type="email" class="form-control" [(ngModel)]="to" 
+                   placeholder="client@techsolutions.com">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-2 text-end"><strong>CC:</strong></div>
+          <div class="col-10">
+            <input type="text" class="form-control" [(ngModel)]="cc" 
+                   placeholder="teamlead@celcium.com, manager@celcium.com">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-2 text-end"><strong>BCC:</strong></div>
+          <div class="col-10">
+            <input type="text" class="form-control" [(ngModel)]="bcc" 
+                   placeholder="hr@celcium.com">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-2 text-end"><strong>Subject:</strong></div>
+          <div class="col-10">
+            <input type="text" class="form-control" [(ngModel)]="subject" 
+                   placeholder="Follow-up: Strategy Meeting Discussion">
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label><strong>Email Body</strong></label>
+          <textarea class="form-control" rows="10" [(ngModel)]="body"
+                    placeholder="Write your professional email here..."></textarea>
+        </div>
+
+        <button class="btn btn-gold px-5" (click)="submitEmail()">
+          Submit Email
+        </button>
+
+        <!-- Feedback -->
+        <div *ngIf="feedback" class="alert mt-4" 
+             [class.alert-success]="score >= 70"
+             [class.alert-warning]="score >= 40 && score < 70"
+             [class.alert-danger]="score < 40">
+          {{ feedback }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button routerLink="/final-score" class="btn btn-outline-dark">
+      Go to Final Score →
+    </button>
+  </div>
+</div>

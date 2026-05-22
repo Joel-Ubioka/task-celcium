@@ -1,1 +1,63 @@
-<p>activity-seven works!</p>
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 900px;">
+    <div class="card-header text-white" style="background-color: #B88D2A;">
+      <h4>Activity 7: Organize Your Inbox</h4>
+    </div>
+    <div class="card-body">
+
+      <p class="mb-4"><strong>Drag each email to the correct folder.</strong></p>
+
+      <div class="row">
+        <!-- Unorganized Emails -->
+        <div class="col-md-6">
+          <h5 class="text-center mb-3">📧 Unorganized Emails</h5>
+          <div class="list-group">
+            <div *ngFor="let email of unorganizedEmails" 
+                 class="list-group-item draggable"
+                 draggable="true"
+                 (dragstart)="onDragStart($event, email)">
+              {{ email.subject }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Folders -->
+        <div class="col-md-6">
+          <h5 class="text-center mb-3">📁 Folders</h5>
+          
+          <div *ngFor="let folder of folders" class="mb-4">
+            <h6 class="folder-header">{{ folder.name }}</h6>
+            <div class="drop-zone list-group"
+                 (drop)="onDrop($event, folder.name)"
+                 (dragover)="onDragOver($event)">
+              <div *ngFor="let email of getEmailsInFolder(folder.name)" 
+                   class="list-group-item d-flex justify-content-between align-items-center"
+                   [class.correct]="email.isCorrect"
+                   [class.incorrect]="email.isCorrect === false">
+                {{ email.subject }}
+                <span class="badge" 
+                      [class.bg-success]="email.isCorrect"
+                      [class.bg-danger]="email.isCorrect === false">
+                  {{ email.isCorrect ? '✓ Correct' : '✕ Wrong' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-gold me-3" (click)="checkAnswers()">
+          Check My Answers
+        </button>
+        <button routerLink="/activity-eight" class="btn btn-outline-light">
+          Next Activity →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button routerLink="/activity-eight" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
+</div>

@@ -1,13 +1,40 @@
 .landing-page {
   height: 100vh;
-  background: linear-gradient(to right, #0f172a, #1e293b);
+  background: linear-gradient(to right, #1a1a1a, #2c2c2c);
+  color: #f0f0f0;
 }
 
 .welcome-card {
-  max-width: 700px;
+  max-width: 720px;
+  background-color: white;
+  border: 1px solid #444;
   border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .welcome-card h1 {
   font-weight: bold;
+  font-size: 2.8rem;
+  color: #B88D2A;
+  margin-bottom: 1.5rem;
+}
+
+.welcome-card p {
+  color: black;
+  line-height: 1.7;
+}
+
+.btn-gold {
+  background-color: #B88D2A;
+  color: #1a1a1a;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  background-color: #d4a53d;
+  color: #1a1a1a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(184, 141, 42, 0.4);
 }

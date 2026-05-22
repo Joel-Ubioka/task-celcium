@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -16,6 +17,8 @@ import { ActivitySevenComponent } from './components/activity-seven/activity-sev
 import { ActivityEightComponent } from './components/activity-eight/activity-eight.component';
 import { FinalScoreComponent } from './components/final-score/final-score.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { FilterByFolderPipe } from './pipes/filter-by-folder.pipe';
+import { ActivityFooterComponent } from './components/activity-footer/activity-footer.component';
 
 @NgModule({
   declarations: [
@@ -31,12 +34,15 @@ import { NavbarComponent } from './components/navbar/navbar.component';
     ActivitySevenComponent,
     ActivityEightComponent,
     FinalScoreComponent,
-    NavbarComponent
+    NavbarComponent,
+    FilterByFolderPipe,
+    ActivityFooterComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

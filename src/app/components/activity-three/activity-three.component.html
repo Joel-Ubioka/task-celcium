@@ -1,4 +1,4 @@
-<div class="container py-5">
+<!-- <div class="container py-5">
 
   <h2>Activity 3 — Subject Line Challenge</h2>
 
@@ -30,4 +30,33 @@
 
   </div>
 
+</div> -->
+
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-header  text-white" style="background-color: #B88D2A;">
+      <h4>Activity 3: Subject Line Challenge</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Scenario:</strong> You are sending a follow-up email after a strategy meeting.</p>
+      
+      <h6 class="mt-4">Choose the best subject line:</h6>
+      <div class="list-group">
+        <label *ngFor="let opt of options" class="list-group-item list-group-item-action">
+          <input type="radio" [value]="opt.id" [(ngModel)]="selectedOption" name="subject"> {{ opt.text }}
+        </label>
+      </div>
+
+      <button class="btn btn-primary mt-3" (click)="checkAnswer()" [disabled]="!selectedOption">Submit</button>
+      <button class="btn btn-secondary mt-3 ms-2" (click)="reset()">Try Again</button>
+
+      <div *ngIf="feedback" [class]="isCorrect ? 'alert alert-success mt-4' : 'alert alert-danger mt-4'">
+        {{ feedback }}
+      </div>
+    </div>
+  </div>
+
+ <button routerLink="/activity-four" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
 </div>

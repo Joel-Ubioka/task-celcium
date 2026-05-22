@@ -1,1 +1,26 @@
-<p>activity-six works!</p>
+<div class="container mt-5">
+  <div class="card mx-auto" style="max-width: 700px;">
+    <div class="card-header text-white" style="background-color: #B88D2A;">
+      <h4>Activity 6: Professional File Naming</h4>
+    </div>
+    <div class="card-body">
+      <p><strong>Select the professional file names:</strong></p>
+
+      <div class="list-group">
+        <label *ngFor="let file of ['final.doc', 'report_finalfinal.pdf', 'David_Johnson_Q1_Report.pdf', 'Team_Meeting_Notes_May2026.docx', 'slide2.ppt']" 
+               class="list-group-item list-group-item-action">
+          <input type="checkbox" (change)="toggleFile(file)"> {{ file }}
+        </label>
+      </div>
+
+      <button class="btn btn-primary mt-4" (click)="checkAnswer()">Submit</button>
+
+      <div *ngIf="feedback" [class]="isCorrect ? 'alert alert-success mt-4' : 'alert alert-danger mt-4'">
+        {{ feedback }}
+      </div>
+    </div>
+  </div>
+<button routerLink="/activity-seven" class="btn btn-primary mt-4">
+    Next Activity
+  </button>
+</div>

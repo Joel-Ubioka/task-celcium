@@ -1,23 +1,42 @@
 .navbar {
-  padding: 1rem 0;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid #333;
 }
 
 .navbar-brand {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
+  letter-spacing: 1px;
 }
 
 .nav-link {
+  color: #ddd !important;
   font-weight: 500;
-  margin: 0 8px;
+  margin: 0 10px;
+  transition: all 0.3s;
+}
+
+.nav-link:hover {
+  color: #B88D2A !important;
 }
 
 .nav-link.active {
-  color: #fff !important;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
+  color: #B88D2A !important;
+  border-bottom: 2px solid #B88D2A;
+  padding-bottom: 4px;
 }
 
 .dropdown-menu {
-  border: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: #1a1a1a;
+  border: 1px solid #444;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-item {
+  color: #ddd;
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: #333;
+  color: #B88D2A;
 }

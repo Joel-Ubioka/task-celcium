@@ -1,0 +1,46 @@
+.draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.folder-header {
+  background-color: #B88D2A;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.drop-zone {
+  min-height: 160px;
+  background-color: #f8f9fa;
+  border: 2px dashed #B88D2A;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.drop-zone:hover {
+  background-color: #fff8e6;
+}
+
+.list-group-item.correct {
+  border-left: 4px solid #28a745;
+}
+
+.list-group-item.incorrect {
+  border-left: 4px solid #dc3545;
+}
+
+.btn-gold {
+  background-color: #B88D2A;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  background-color: #d4a53d;
+}

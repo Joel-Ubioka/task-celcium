@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between mt-5 pt-4 border-top">
+  <button 
+    class="btn btn-outline-primary px-4" 
+    (click)="goPrevious()" 
+    *ngIf="currentActivity > 1">
+    ← Previous Activity
+  </button>
+  
+  <button 
+    class="btn btn-primary px-5 ms-auto" 
+    (click)="goNext()">
+    Next Activity →
+  </button>
+</div>
